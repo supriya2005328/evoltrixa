@@ -16,8 +16,10 @@ export const Card: React.FC<CardProps> = ({
   return (
     <div
       onClick={onClick}
-      className={`bg-white rounded-lg border border-stone-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] p-5 ${
-        hoverable ? 'hover:border-stone-300 hover:shadow-sm transition-all cursor-pointer' : ''
+      className={`bg-white rounded-xl border border-slate-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.03)] p-5 ${
+        hoverable
+          ? 'hover:border-indigo-200 hover:shadow-[0_8px_20px_rgba(99,102,241,0.06)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer'
+          : 'transition-shadow duration-200'
       } ${className}`}
     >
       {children}

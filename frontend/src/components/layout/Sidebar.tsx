@@ -21,6 +21,7 @@ import {
   Settings,
   ShieldCheck,
   X,
+  Sparkles,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.js';
 
@@ -52,7 +53,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         { title: 'Career Discovery', href: '/careers', icon: <Compass className="w-4 h-4" /> },
         { title: 'Skill Gap Analyzer', href: '/skill-gaps', icon: <GitBranch className="w-4 h-4" /> },
         { title: 'Adaptive Roadmap', href: '/roadmap', icon: <Map className="w-4 h-4" /> },
-        { title: 'Placement Readiness', href: '/readiness', icon: <Award className="w-4 h-4" /> },
+        { title: 'Placement Readiness', href: '/readiness', icon: <Award className="w-4 h-4" />, badge: 'Core' },
       ],
     },
     {
@@ -99,19 +100,19 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       {isOpen && (
         <div
           onClick={onClose}
-          className="fixed inset-0 bg-stone-900/30 z-40 lg:hidden backdrop-blur-xs transition-opacity"
+          className="fixed inset-0 bg-slate-900/40 z-40 lg:hidden backdrop-blur-xs transition-opacity"
         />
       )}
 
       {/* Sidebar Panel */}
       <aside
-        className={`fixed lg:sticky top-0 lg:top-14 h-screen lg:h-[calc(100vh-3.5rem)] w-64 bg-white border-r border-stone-200/80 z-50 flex flex-col transition-transform duration-200 ease-in-out ${
+        className={`fixed lg:sticky top-0 lg:top-15 h-screen lg:h-[calc(100vh-3.75rem)] w-64 bg-white border-r border-slate-200/80 z-50 flex flex-col transition-transform duration-200 ease-in-out select-none shadow-xs ${
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
-        <div className="flex items-center justify-between p-4 border-b border-stone-100 lg:hidden">
-          <span className="font-semibold text-xs tracking-wider uppercase text-stone-400">Navigation</span>
-          <button onClick={onClose} className="p-1 text-stone-500 hover:text-stone-800 rounded-md">
+        <div className="flex items-center justify-between p-4 border-b border-slate-100 lg:hidden">
+          <span className="font-bold text-xs tracking-wider uppercase text-slate-400">Navigation</span>
+          <button onClick={onClose} className="p-1 text-slate-500 hover:text-slate-800 rounded-md">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -119,7 +120,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         <div className="flex-1 overflow-y-auto px-3 py-4 space-y-6">
           {navigation.map((group) => (
             <div key={group.groupTitle} className="space-y-1">
-              <h4 className="px-2.5 text-[11px] font-semibold text-stone-400 uppercase tracking-wider mb-2">
+              <h4 className="px-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
                 {group.groupTitle}
               </h4>
               <div className="space-y-0.5">
@@ -131,15 +132,24 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                       if (window.innerWidth < 1024) onClose();
                     }}
                     className={({ isActive }) =>
-                      `flex items-center gap-2.5 px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors ${
+                      `flex items-center justify-between px-2.5 py-1.5 text-xs font-medium rounded-lg transition-all duration-150 group ${
                         isActive
-                          ? 'bg-indigo-50 text-indigo-700 font-semibold'
-                          : 'text-stone-600 hover:text-stone-900 hover:bg-stone-50'
+                          ? 'bg-indigo-50/90 text-indigo-700 font-semibold border-l-2 border-indigo-600 shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                       }`
                     }
                   >
-                    <span className="text-stone-400 group-hover:text-stone-600">{item.icon}</span>
-                    <span>{item.title}</span>
+                    <div className="flex items-center gap-2.5">
+                      <span className="text-slate-400 group-hover:text-indigo-600 transition-colors">
+                        {item.icon}
+                      </span>
+                      <span>{item.title}</span>
+                    </div>
+                    {item.badge && (
+                      <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-indigo-100 text-indigo-700">
+                        {item.badge}
+                      </span>
+                    )}
                   </NavLink>
                 ))}
               </div>
@@ -148,18 +158,25 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         </div>
 
         {user && (
-          <div className="p-3 border-t border-stone-100 bg-stone-50/50">
-            <div className="flex items-center gap-2.5 px-1 py-1">
-              <div className="w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-emerald-100" />
-              <div className="flex flex-col">
-                <span className="text-[11px] font-medium text-stone-700 truncate max-w-[170px]">
-                  {user.profile?.college || 'Connected Student'}
+          <div className="p-3.5 border-t border-slate-100 bg-slate-50/70">
+            <NavLink
+              to="/readiness"
+              className="block p-2.5 rounded-lg bg-white border border-slate-200/80 hover:border-indigo-200 hover:shadow-xs transition-all group"
+            >
+              <div className="flex items-center justify-between text-[11px] font-semibold text-slate-800 mb-1">
+                <span className="flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-indigo-600" />
+                  Target Role
                 </span>
-                <span className="text-[10px] text-stone-400">
-                  Target: {user.profile?.targetRoleTitle || 'Role Undefined'}
-                </span>
+                <span className="text-[10px] text-indigo-600 group-hover:underline">Track &rarr;</span>
               </div>
-            </div>
+              <p className="text-[11px] text-slate-600 font-medium truncate">
+                {user.profile?.targetRoleTitle || 'Full Stack Engineer'}
+              </p>
+              <div className="mt-2 w-full bg-slate-100 rounded-full h-1.5 overflow-hidden">
+                <div className="bg-gradient-to-r from-indigo-500 to-emerald-500 h-full rounded-full w-3/4" />
+              </div>
+            </NavLink>
           </div>
         )}
       </aside>

@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.js';
 import { Button } from '../components/ui/Button.js';
 import { Card } from '../components/ui/Card.js';
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, Sparkles, GraduationCap } from 'lucide-react';
 
 export const RegisterPage: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -45,36 +45,39 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#fcfbf9] flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#faf9f6] flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative overflow-hidden">
+      {/* Ambient background glow */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[550px] h-[320px] bg-gradient-to-tr from-indigo-200/30 to-violet-200/20 rounded-full blur-3xl pointer-events-none -z-10" />
+
       <div className="sm:mx-auto sm:w-full sm:max-w-lg text-center">
-        <Link to="/" className="inline-flex items-center gap-2 mb-4">
-          <div className="w-8 h-8 rounded-md bg-indigo-600 flex items-center justify-center text-white font-bold text-sm shadow-sm">
+        <Link to="/" className="inline-flex items-center gap-2.5 mb-4 group">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white font-bold text-base shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-200">
             E
           </div>
-          <span className="text-xl font-bold text-stone-900 tracking-tight">Evoltrixa</span>
+          <span className="text-2xl font-extrabold text-slate-900 tracking-tight">Evoltrixa</span>
         </Link>
-        <h2 className="text-xl font-bold text-stone-900 tracking-tight">Create your student profile</h2>
-        <p className="mt-1 text-xs text-stone-500">
+        <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Create your student profile</h2>
+        <p className="mt-1.5 text-xs text-slate-500">
           Already registered?{' '}
-          <Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-500 underline">
+          <Link to="/login" className="font-semibold text-indigo-600 hover:text-indigo-500 underline underline-offset-2">
             Sign in here
           </Link>
         </p>
       </div>
 
       <div className="mt-6 sm:mx-auto sm:w-full sm:max-w-lg px-4">
-        <Card className="p-6">
+        <Card className="p-6 sm:p-8 bg-white border-slate-200/80 shadow-xl shadow-slate-200/40 rounded-2xl">
           {error && (
-            <div className="mb-4 p-3 bg-rose-50 border border-rose-200 rounded-md text-xs text-rose-700 flex items-start gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-              <span>{error}</span>
+            <div className="mb-5 p-3.5 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-700 flex items-start gap-2.5">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-500" />
+              <span className="font-medium">{error}</span>
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-1">Full Name</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">Full Name</label>
                 <input
                   type="text"
                   required
@@ -82,12 +85,12 @@ export const RegisterPage: React.FC = () => {
                   value={formData.fullName}
                   onChange={handleChange}
                   placeholder="e.g. Priya Sharma"
-                  className="w-full text-xs px-3 py-2 border border-stone-300 rounded-md shadow-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
+                  className="w-full text-xs px-3.5 py-2.5 border border-slate-300 rounded-lg shadow-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none transition-all placeholder:text-slate-400"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-1">Email Address</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">Email Address</label>
                 <input
                   type="email"
                   required
@@ -95,13 +98,13 @@ export const RegisterPage: React.FC = () => {
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="name@university.edu"
-                  className="w-full text-xs px-3 py-2 border border-stone-300 rounded-md shadow-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
+                  className="w-full text-xs px-3.5 py-2.5 border border-slate-300 rounded-lg shadow-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none transition-all placeholder:text-slate-400"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-stone-700 mb-1">Password</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
               <input
                 type="password"
                 required
@@ -110,12 +113,12 @@ export const RegisterPage: React.FC = () => {
                 value={formData.password}
                 onChange={handleChange}
                 placeholder="At least 6 characters"
-                className="w-full text-xs px-3 py-2 border border-stone-300 rounded-md shadow-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
+                className="w-full text-xs px-3.5 py-2.5 border border-slate-300 rounded-lg shadow-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none transition-all placeholder:text-slate-400"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-stone-700 mb-1">College or University</label>
+              <label className="block text-xs font-semibold text-slate-700 mb-1.5">College or University</label>
               <input
                 type="text"
                 required
@@ -123,18 +126,18 @@ export const RegisterPage: React.FC = () => {
                 value={formData.college}
                 onChange={handleChange}
                 placeholder="e.g. Indian Institute of Information Technology"
-                className="w-full text-xs px-3 py-2 border border-stone-300 rounded-md shadow-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
+                className="w-full text-xs px-3.5 py-2.5 border border-slate-300 rounded-lg shadow-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none transition-all placeholder:text-slate-400"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-1">Degree</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">Degree</label>
                 <select
                   name="degree"
                   value={formData.degree}
                   onChange={handleChange}
-                  className="w-full text-xs px-3 py-2 border border-stone-300 rounded-md shadow-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none bg-white"
+                  className="w-full text-xs px-3 py-2.5 border border-slate-300 rounded-lg shadow-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none bg-white font-medium text-slate-700"
                 >
                   <option value="B.Tech">B.Tech / B.E.</option>
                   <option value="M.Tech">M.Tech / M.E.</option>
@@ -144,7 +147,7 @@ export const RegisterPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-1">Major / Branch</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">Major / Branch</label>
                 <input
                   type="text"
                   required
@@ -152,17 +155,17 @@ export const RegisterPage: React.FC = () => {
                   value={formData.branch}
                   onChange={handleChange}
                   placeholder="e.g. Computer Science"
-                  className="w-full text-xs px-3 py-2 border border-stone-300 rounded-md shadow-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none"
+                  className="w-full text-xs px-3.5 py-2.5 border border-slate-300 rounded-lg shadow-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-1">Graduation Year</label>
+                <label className="block text-xs font-semibold text-slate-700 mb-1.5">Graduation Year</label>
                 <select
                   name="graduationYear"
                   value={formData.graduationYear}
                   onChange={handleChange}
-                  className="w-full text-xs px-3 py-2 border border-stone-300 rounded-md shadow-xs focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none bg-white"
+                  className="w-full text-xs px-3 py-2.5 border border-slate-300 rounded-lg shadow-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none bg-white font-medium text-slate-700"
                 >
                   <option value={2025}>2025</option>
                   <option value={2026}>2026</option>
@@ -172,7 +175,12 @@ export const RegisterPage: React.FC = () => {
               </div>
             </div>
 
-            <Button type="submit" loading={loading} className="w-full mt-4">
+            <Button
+              type="submit"
+              variant="gradient"
+              loading={loading}
+              className="w-full mt-4 py-2.5 font-semibold shadow-md shadow-indigo-500/20"
+            >
               Complete Account Registration
             </Button>
           </form>
