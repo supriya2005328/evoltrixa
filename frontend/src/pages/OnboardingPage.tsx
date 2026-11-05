@@ -5,7 +5,7 @@ import { api } from '../api/client.js';
 import { Card } from '../components/ui/Card.js';
 import { Button } from '../components/ui/Button.js';
 import { Badge } from '../components/ui/Badge.js';
-import { Check, Sparkles, Clock, Calendar, AlertCircle } from 'lucide-react';
+import { Check, Sparkles, Clock, Calendar, AlertCircle, ArrowRight } from 'lucide-react';
 
 export const OnboardingPage: React.FC = () => {
   const { user, refreshUser } = useAuth();
@@ -14,11 +14,7 @@ export const OnboardingPage: React.FC = () => {
   const [roles, setRoles] = useState<any[]>([]);
   const [selectedRole, setSelectedRole] = useState<any>(null);
   const [studyHours, setStudyHours] = useState(2);
-  const [selectedSkills, setSelectedSkills] = useState<Array<{ name: string; proficiency: number }>>([
-    { name: 'JavaScript', proficiency: 3 },
-    { name: 'React', proficiency: 3 },
-    { name: 'HTML & CSS', proficiency: 4 },
-  ]);
+  const [selectedSkills, setSelectedSkills] = useState<Array<{ name: string; proficiency: number }>>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -32,7 +28,6 @@ export const OnboardingPage: React.FC = () => {
     api.get('/careers').then((res) => {
       if (res.roles) {
         setRoles(res.roles);
-        if (res.roles.length > 0) setSelectedRole(res.roles[0]);
       }
     });
   }, []);
@@ -54,7 +49,7 @@ export const OnboardingPage: React.FC = () => {
 
   const handleComplete = async () => {
     if (!selectedRole) {
-      setError('Please select a target career role.');
+      setError('Please select a target career role to continue.');
       return;
     }
     setLoading(true);
@@ -77,53 +72,60 @@ export const OnboardingPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#fcfbf9] py-12 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div className="min-h-screen bg-[#faf9f6] py-12 px-4 sm:px-6 max-w-4xl mx-auto">
       <div className="text-center mb-8">
-        <Badge variant="primary" size="sm" className="mb-2">Setup Step</Badge>
-        <h1 className="text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">
-          Personalize Your Evolution Blueprint
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/80 mb-3">
+          <Sparkles className="w-3 h-3 text-indigo-600" />
+          Initial Profile Setup
+        </span>
+        <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Personalize Your Career Blueprint
         </h1>
-        <p className="text-xs sm:text-sm text-stone-500 max-w-lg mx-auto mt-1">
-          Select your target role and initial skills to generate your adaptive skill gap matrix and study roadmap.
+        <p className="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto mt-1.5">
+          Choose your target role and any existing skills to generate your adaptive skill gap matrix and study roadmap.
         </p>
       </div>
 
       {error && (
-        <div className="mb-6 p-3 bg-rose-50 border border-rose-200 rounded-md text-xs text-rose-700 flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0" />
-          <span>{error}</span>
+        <div className="mb-6 p-3.5 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-700 flex items-center gap-2.5">
+          <AlertCircle className="w-4 h-4 shrink-0 text-rose-500" />
+          <span className="font-medium">{error}</span>
         </div>
       )}
 
       <div className="space-y-6">
         {/* Step 1: Target Career Role */}
-        <Card>
-          <div className="flex items-center gap-2 mb-3">
-            <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">1</span>
-            <h3 className="text-sm font-semibold text-stone-900">Select Primary Career Target</h3>
+        <Card className="border-slate-200/80 p-6">
+          <div className="flex items-center gap-2.5 mb-2">
+            <span className="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">1</span>
+            <h3 className="text-sm font-bold text-slate-900">Select Primary Career Target</h3>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <p className="text-xs text-slate-500 mb-4 ml-8">
+            Select the role you are preparing for during upcoming placement drives.
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {roles.map((role) => {
               const isSelected = selectedRole?._id === role._id;
               return (
                 <div
                   key={role._id}
                   onClick={() => setSelectedRole(role)}
-                  className={`p-3.5 rounded-lg border text-left cursor-pointer transition-all ${
+                  className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${
                     isSelected
-                      ? 'border-indigo-600 bg-indigo-50/40 ring-1 ring-indigo-600'
-                      : 'border-stone-200 hover:border-stone-300 bg-white'
+                      ? 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-500/20 shadow-xs'
+                      : 'border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50/50'
                   }`}
                 >
-                  <div className="flex items-center justify-between mb-1">
-                    <span className="font-semibold text-xs text-stone-900">{role.title}</span>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="font-bold text-xs text-slate-900">{role.title}</span>
                     <Badge variant={role.marketDemand === 'Very High' ? 'success' : 'default'} size="sm">
                       {role.marketDemand}
                     </Badge>
                   </div>
-                  <p className="text-[11px] text-stone-500 line-clamp-2 leading-relaxed">{role.description}</p>
-                  <div className="mt-2 text-[10px] text-stone-400 font-medium">
-                    Typical: {role.averageSalaryRange}
+                  <p className="text-[11px] text-slate-500 line-clamp-2 leading-relaxed">{role.description}</p>
+                  <div className="mt-2.5 text-[10px] text-indigo-600 font-medium">
+                    Typical CTC: {role.averageSalaryRange}
                   </div>
                 </div>
               );
@@ -132,24 +134,24 @@ export const OnboardingPage: React.FC = () => {
         </Card>
 
         {/* Step 2: Available Study Hours */}
-        <Card>
-          <div className="flex items-center gap-2 mb-3">
-            <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">2</span>
-            <h3 className="text-sm font-semibold text-stone-900">Declare Available Daily Study Hours</h3>
+        <Card className="border-slate-200/80 p-6">
+          <div className="flex items-center gap-2.5 mb-2">
+            <span className="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">2</span>
+            <h3 className="text-sm font-bold text-slate-900">Declare Available Daily Study Hours</h3>
           </div>
-          <p className="text-xs text-stone-500 mb-3">
-            Roadmap and daily planner schedules will strictly respect your declared daily time constraint without overload.
+          <p className="text-xs text-slate-500 mb-4 ml-8">
+            Roadmap and daily planner schedules will strictly respect your declared daily time budget without burnout.
           </p>
-          <div className="grid grid-cols-4 gap-3 max-w-md">
+          <div className="grid grid-cols-4 gap-3 max-w-md ml-8">
             {[1, 2, 3, 4].map((hours) => (
               <button
                 key={hours}
                 type="button"
                 onClick={() => setStudyHours(hours)}
-                className={`py-2 px-3 text-xs font-semibold rounded-md border text-center transition-all ${
+                className={`py-2 px-3 text-xs font-bold rounded-lg border text-center transition-all ${
                   studyHours === hours
                     ? 'border-indigo-600 bg-indigo-600 text-white shadow-xs'
-                    : 'border-stone-200 bg-white text-stone-700 hover:bg-stone-50'
+                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >
                 {hours} hr{hours > 1 ? 's' : ''}/day
@@ -159,16 +161,16 @@ export const OnboardingPage: React.FC = () => {
         </Card>
 
         {/* Step 3: Initial Baseline Skills */}
-        <Card>
-          <div className="flex items-center gap-2 mb-3">
-            <span className="w-5 h-5 rounded-full bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center">3</span>
-            <h3 className="text-sm font-semibold text-stone-900">Select Initial Competencies (Optional)</h3>
+        <Card className="border-slate-200/80 p-6">
+          <div className="flex items-center gap-2.5 mb-2">
+            <span className="w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+            <h3 className="text-sm font-bold text-slate-900">Select Existing Skills (Optional)</h3>
           </div>
-          <p className="text-xs text-stone-500 mb-3">
-            Click skills you already have familiarity with. You can update or take verification quizzes anytime.
+          <p className="text-xs text-slate-500 mb-4 ml-8">
+            Click only the skills you already know. Leave empty if starting fresh from scratch!
           </p>
 
-          <div className="flex flex-wrap gap-2 mb-4">
+          <div className="flex flex-wrap gap-2 mb-4 ml-8">
             {commonSkills.map((name) => {
               const active = selectedSkills.some((s) => s.name === name);
               return (
@@ -176,35 +178,35 @@ export const OnboardingPage: React.FC = () => {
                   key={name}
                   type="button"
                   onClick={() => toggleSkill(name)}
-                  className={`px-2.5 py-1 text-xs rounded-md border transition-all ${
+                  className={`px-3 py-1.5 text-xs rounded-lg border transition-all ${
                     active
-                      ? 'border-indigo-500 bg-indigo-50 text-indigo-700 font-medium'
-                      : 'border-stone-200 bg-white text-stone-600 hover:border-stone-300'
+                      ? 'border-indigo-500 bg-indigo-50 text-indigo-700 font-semibold shadow-xs'
+                      : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300'
                   }`}
                 >
-                  {name}
+                  {name} {active && '✓'}
                 </button>
               );
             })}
           </div>
 
           {selectedSkills.length > 0 && (
-            <div className="border-t border-stone-100 pt-3 space-y-2">
-              <span className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider block">
+            <div className="border-t border-slate-100 pt-4 ml-8 space-y-2">
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">
                 Proficiency Level (1: Beginner to 5: Expert)
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                 {selectedSkills.map((skill) => (
-                  <div key={skill.name} className="flex items-center justify-between p-2 bg-stone-50 rounded border border-stone-200/60">
-                    <span className="font-medium text-stone-800">{skill.name}</span>
+                  <div key={skill.name} className="flex items-center justify-between p-2.5 bg-slate-50 rounded-lg border border-slate-200/80">
+                    <span className="font-semibold text-slate-800">{skill.name}</span>
                     <div className="flex gap-1">
                       {[1, 2, 3, 4, 5].map((lvl) => (
                         <button
                           key={lvl}
                           type="button"
                           onClick={() => updateSkillProficiency(skill.name, lvl)}
-                          className={`w-5 h-5 text-[10px] font-bold rounded ${
-                            skill.proficiency >= lvl ? 'bg-indigo-600 text-white' : 'bg-stone-200 text-stone-600'
+                          className={`w-6 h-6 text-[10px] font-bold rounded-md transition-colors ${
+                            skill.proficiency >= lvl ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-600'
                           }`}
                         >
                           {lvl}
@@ -219,7 +221,13 @@ export const OnboardingPage: React.FC = () => {
         </Card>
 
         <div className="flex justify-end pt-2">
-          <Button size="lg" loading={loading} onClick={handleComplete}>
+          <Button
+            variant="gradient"
+            size="lg"
+            loading={loading}
+            onClick={handleComplete}
+            icon={<ArrowRight className="w-4 h-4 ml-1" />}
+          >
             Generate My Career Roadmap
           </Button>
         </div>

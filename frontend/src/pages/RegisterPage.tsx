@@ -11,9 +11,9 @@ export const RegisterPage: React.FC = () => {
     email: '',
     password: '',
     college: '',
-    degree: 'B.Tech',
-    branch: 'Computer Science and Engineering',
-    graduationYear: 2026,
+    degree: '',
+    branch: '',
+    graduationYear: '' as string | number,
   });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -25,17 +25,31 @@ export const RegisterPage: React.FC = () => {
     const { name, value } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [name]: name === 'graduationYear' ? Number(value) : value,
+      [name]: name === 'graduationYear' ? (value === '' ? '' : Number(value)) : value,
     }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+
+    if (!formData.degree) {
+      setError('Please select your degree program.');
+      return;
+    }
+
+    if (!formData.graduationYear) {
+      setError('Please select your expected graduation year.');
+      return;
+    }
+
     setLoading(true);
 
     try {
-      await register(formData);
+      await register({
+        ...formData,
+        graduationYear: Number(formData.graduationYear),
+      });
       navigate('/onboarding');
     } catch (err: any) {
       setError(err.message || 'Registration failed. Please check your inputs.');
@@ -135,10 +149,12 @@ export const RegisterPage: React.FC = () => {
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">Degree</label>
                 <select
                   name="degree"
+                  required
                   value={formData.degree}
                   onChange={handleChange}
                   className="w-full text-xs px-3 py-2.5 border border-slate-300 rounded-lg shadow-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none bg-white font-medium text-slate-700"
                 >
+                  <option value="">Select Degree...</option>
                   <option value="B.Tech">B.Tech / B.E.</option>
                   <option value="M.Tech">M.Tech / M.E.</option>
                   <option value="BCA">BCA / MCA</option>
@@ -154,8 +170,8 @@ export const RegisterPage: React.FC = () => {
                   name="branch"
                   value={formData.branch}
                   onChange={handleChange}
-                  placeholder="e.g. Computer Science"
-                  className="w-full text-xs px-3.5 py-2.5 border border-slate-300 rounded-lg shadow-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none transition-all"
+                  placeholder="e.g. Computer Science / IT"
+                  className="w-full text-xs px-3.5 py-2.5 border border-slate-300 rounded-lg shadow-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none transition-all placeholder:text-slate-400"
                 />
               </div>
 
@@ -163,10 +179,13 @@ export const RegisterPage: React.FC = () => {
                 <label className="block text-xs font-semibold text-slate-700 mb-1.5">Graduation Year</label>
                 <select
                   name="graduationYear"
+                  required
                   value={formData.graduationYear}
                   onChange={handleChange}
                   className="w-full text-xs px-3 py-2.5 border border-slate-300 rounded-lg shadow-xs focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 outline-none bg-white font-medium text-slate-700"
                 >
+                  <option value="">Select Year...</option>
+                  <option value={2024}>2024</option>
                   <option value={2025}>2025</option>
                   <option value={2026}>2026</option>
                   <option value={2027}>2027</option>

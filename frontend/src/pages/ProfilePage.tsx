@@ -29,15 +29,15 @@ export const ProfilePage: React.FC = () => {
     phone: '',
     location: '',
     college: '',
-    degree: 'B.Tech',
+    degree: '',
     branch: '',
-    graduationYear: 2026,
-    cgpa: 8.5,
-    availableStudyHours: 2,
+    graduationYear: '' as any,
+    cgpa: '' as any,
+    availableStudyHours: '' as any,
     targetRoleId: '',
     bio: '',
-    careerInterests: ['Full-Stack Development', 'Distributed Systems'],
-    preferredWorkLocation: ['Bengaluru', 'Remote'],
+    careerInterests: [] as string[],
+    preferredWorkLocation: [] as string[],
   });
 
   const fetchProfile = async () => {
@@ -51,8 +51,8 @@ export const ProfilePage: React.FC = () => {
       if (profRes.profile) {
         setProfileData({
           ...profRes.profile,
-          graduationYear: profRes.profile.graduationYear || 2026,
-          availableStudyHours: profRes.profile.availableStudyHours || 2,
+          graduationYear: profRes.profile.graduationYear || '',
+          availableStudyHours: profRes.profile.availableStudyHours || '',
         });
       }
       setRoles(rolesRes.roles || []);
@@ -132,8 +132,9 @@ export const ProfilePage: React.FC = () => {
                 type="text"
                 required
                 name="fullName"
-                value={profileData.fullName}
+                value={profileData.fullName || ''}
                 onChange={handleChange}
+                placeholder="e.g. Priya Sharma"
                 className="w-full px-3 py-2 border border-stone-300 rounded outline-none"
               />
             </div>
@@ -202,8 +203,9 @@ export const ProfilePage: React.FC = () => {
                 type="text"
                 required
                 name="college"
-                value={profileData.college}
+                value={profileData.college || ''}
                 onChange={handleChange}
+                placeholder="e.g. Indian Institute of Information Technology"
                 className="w-full px-3 py-2 border border-stone-300 rounded outline-none"
               />
             </div>
@@ -214,8 +216,9 @@ export const ProfilePage: React.FC = () => {
                 type="text"
                 required
                 name="degree"
-                value={profileData.degree}
+                value={profileData.degree || ''}
                 onChange={handleChange}
+                placeholder="e.g. B.Tech / B.E. / BCA"
                 className="w-full px-3 py-2 border border-stone-300 rounded outline-none"
               />
             </div>
@@ -226,8 +229,9 @@ export const ProfilePage: React.FC = () => {
                 type="text"
                 required
                 name="branch"
-                value={profileData.branch}
+                value={profileData.branch || ''}
                 onChange={handleChange}
+                placeholder="e.g. Computer Science / IT"
                 className="w-full px-3 py-2 border border-stone-300 rounded outline-none"
               />
             </div>
