@@ -3,20 +3,32 @@ import { api } from '../api/client.js';
 
 export interface UserProfile {
   fullName: string;
+  avatarUrl?: string;
+  headline?: string;
   college: string;
   degree: string;
   branch: string;
-  graduationYear: number;
+  graduationYear?: number;
   targetRoleId?: string;
   targetRoleTitle?: string;
   careerInterests?: string[];
   preferredWorkLocation?: string[];
+  preferredEmploymentType?: string;
   availableStudyHours: number;
   careerDeadline?: string;
   bio?: string;
   phone?: string;
   location?: string;
   cgpa?: number;
+  tenthPercentage?: number;
+  twelfthPercentage?: number;
+  activeBacklogs?: number;
+  linkedinUrl?: string;
+  githubUrl?: string;
+  portfolioUrl?: string;
+  internshipsText?: string;
+  certificationsText?: string;
+  achievementsText?: string;
   onboardingCompleted: boolean;
 }
 
@@ -25,6 +37,7 @@ export interface User {
   email: string;
   role: 'student' | 'admin';
   fullName?: string;
+  isVerified?: boolean;
   onboardingCompleted?: boolean;
   profile?: UserProfile;
 }
@@ -32,7 +45,9 @@ export interface User {
 interface AuthContextType {
   user: User | null;
   loading: boolean;
+  sendOtp: (email: string, purpose: 'register' | 'login') => Promise<{ message: string; devOtpPreview?: string }>;
   login: (email: string, password: string) => Promise<void>;
+  loginWithOtp: (email: string, otp: string) => Promise<void>;
   register: (data: any) => Promise<void>;
   logout: () => void;
   refreshUser: () => Promise<void>;
@@ -77,8 +92,21 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     refreshUser();
   }, []);
 
+  const sendOtp = async (email: string, purpose: 'register' | 'login') => {
+    const res = await api.post('/auth/send-otp', { email, purpose });
+    return { message: res.message, devOtpPreview: res.devOtpPreview };
+  };
+
   const login = async (email: string, password: string) => {
     const res = await api.post('/auth/login', { email, password });
+    if (res.token) {
+      localStorage.setItem('evoltrixa_token', res.token);
+      await refreshUser();
+    }
+  };
+
+  const loginWithOtp = async (email: string, otp: string) => {
+    const res = await api.post('/auth/login-otp/verify', { email, otp });
     if (res.token) {
       localStorage.setItem('evoltrixa_token', res.token);
       await refreshUser();
@@ -108,7 +136,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       value={{
         user,
         loading,
+        sendOtp,
         login,
+        loginWithOtp,
         register,
         logout,
         refreshUser,
@@ -122,7 +152,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
-  if (!context) {
+  if (context === undefined) {
     throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;

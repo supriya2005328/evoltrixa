@@ -197,4 +197,58 @@ describe('Evoltrixa Full-Stack API Integration Test Suite', () => {
     expect(metricsRes.status).toBe(200);
     expect(metricsRes.body.metrics.totalUsers).toBeGreaterThan(0);
   });
+
+  it('POST /api/auth/send-otp rejects disposable/placeholder email domains', async () => {
+    const res = await request(app)
+      .post('/api/auth/send-otp')
+      .send({
+        email: 'fakeuser@mailinator.com',
+        purpose: 'register',
+      });
+
+    expect(res.status).toBe(400);
+    expect(res.body.success).toBe(false);
+  });
+
+  it('OTP registration and OTP login flow verify code and reject invalid OTP', async () => {
+    const otpEmail = `otp_student_${Date.now()}@gmail.com`;
+    const sendRes = await request(app)
+      .post('/api/auth/send-otp')
+      .send({ email: otpEmail, purpose: 'register' });
+
+    expect(sendRes.status).toBe(200);
+    expect(sendRes.body.devOtpPreview).toMatch(/^\d{6}$/);
+
+    const badReg = await request(app)
+      .post('/api/auth/register')
+      .send({
+        email: otpEmail,
+        password: 'Password123!',
+        fullName: 'OTP Test Student',
+        otp: '000000',
+      });
+    expect(badReg.status).toBe(400);
+
+    const goodReg = await request(app)
+      .post('/api/auth/register')
+      .send({
+        email: otpEmail,
+        password: 'Password123!',
+        fullName: 'OTP Test Student',
+        otp: sendRes.body.devOtpPreview,
+      });
+    expect(goodReg.status).toBe(201);
+    expect(goodReg.body.user.isVerified).toBe(true);
+
+    const loginOtpRes = await request(app)
+      .post('/api/auth/send-otp')
+      .send({ email: otpEmail, purpose: 'login' });
+    expect(loginOtpRes.status).toBe(200);
+
+    const verifyLoginRes = await request(app)
+      .post('/api/auth/login-otp/verify')
+      .send({ email: otpEmail, otp: loginOtpRes.body.devOtpPreview });
+    expect(verifyLoginRes.status).toBe(200);
+    expect(verifyLoginRes.body.token).toBeDefined();
+  });
 });

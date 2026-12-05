@@ -68,8 +68,8 @@ describe('Evoltrixa Frontend Integration Tests', () => {
 
     expect(screen.getByText(/Evolve from academic foundations to industry placement readiness/i)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Sign In/i })).toBeInTheDocument();
-    expect(screen.getByText(/14 Connected Modules/i)).toBeInTheDocument();
-    expect(screen.getByText(/Placement Readiness Indicator/i)).toBeInTheDocument();
+    expect(screen.getByText(/7 Streamlined Steps/i)).toBeInTheDocument();
+    expect(screen.getByText(/GitHub & Project Evaluator/i)).toBeInTheDocument();
   });
 
   it('navigates to Login page and displays login form', async () => {

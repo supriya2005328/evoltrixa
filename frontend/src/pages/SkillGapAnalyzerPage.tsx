@@ -6,6 +6,7 @@ import { Badge } from '../components/ui/Badge.js';
 import { Button } from '../components/ui/Button.js';
 import { ProgressBar } from '../components/ui/ProgressBar.js';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner.js';
+import { StepGuideBanner } from '../components/ui/StepGuideBanner.js';
 import {
   GitBranch,
   AlertTriangle,
@@ -68,6 +69,15 @@ export const SkillGapAnalyzerPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <StepGuideBanner
+        stepNumber={2}
+        title="Skill Gap Matrix (Part of Step 02)"
+        guidance="Update your current skill levels below and review critical gaps before building your Step 03 Roadmap."
+        prevStepLabel="Role Selection"
+        prevStepHref="/careers"
+        nextStepLabel="Step 03: Adaptive Roadmap"
+        nextStepHref="/roadmap"
+      />
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-stone-200/60">
         <div>

@@ -35,12 +35,22 @@ export interface IResumeCertification {
   credentialUrl?: string;
 }
 
+export type ResumeTemplateId =
+  | 'ats_classic'
+  | 'tech_compact'
+  | 'modern_sidebar'
+  | 'campus_fresher'
+  | 'executive_minimal'
+  | 'classic'
+  | 'modern'
+  | 'technical';
+
 export interface IResume extends Document {
   _id: Types.ObjectId;
   studentId: Types.ObjectId;
   versionName: string;
   targetJobTitle: string;
-  template: 'classic' | 'modern' | 'technical';
+  template: ResumeTemplateId;
   personalInfo: {
     fullName: string;
     email: string;
@@ -85,8 +95,17 @@ const ResumeSchema = new Schema<IResume>(
     },
     template: {
       type: String,
-      enum: ['classic', 'modern', 'technical'],
-      default: 'modern',
+      enum: [
+        'ats_classic',
+        'tech_compact',
+        'modern_sidebar',
+        'campus_fresher',
+        'executive_minimal',
+        'classic',
+        'modern',
+        'technical',
+      ],
+      default: 'ats_classic',
     },
     personalInfo: {
       fullName: { type: String, default: '' },

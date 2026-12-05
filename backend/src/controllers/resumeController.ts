@@ -29,9 +29,27 @@ export class ResumeController {
     const skills = await StudentSkill.find({ studentId: req.user!._id });
     const projects = await Project.find({ studentId: req.user!._id });
 
-    // Initialize with verified profile details
-    const technicalSkills = skills.filter((s) => s.category !== 'soft_skills').map((s) => s.skillName);
-    const softSkills = skills.filter((s) => s.category === 'soft_skills').map((s) => s.skillName);
+    // Group verified skills cleanly by category label
+    const categoryLabelMap: Record<string, string> = {
+      programming_languages: 'Languages',
+      frameworks_libraries: 'Frameworks & Libraries',
+      databases: 'Databases',
+      tools_devops: 'Tools & Cloud',
+      core_cs: 'Core CS & Fundamentals',
+      soft_skills: 'Soft Skills',
+    };
+
+    const groupedSkillsMap = new Map<string, string[]>();
+    for (const s of skills) {
+      const cat = categoryLabelMap[s.category] || 'Technical Skills';
+      const list = groupedSkillsMap.get(cat) || [];
+      list.push(s.skillName);
+      groupedSkillsMap.set(cat, list);
+    }
+    const groupedSkills = Array.from(groupedSkillsMap.entries()).map(([category, items]) => ({
+      category,
+      items,
+    }));
 
     const initialProjects = projects.map((p) => ({
       title: p.title,
@@ -41,38 +59,99 @@ export class ResumeController {
       bullets: p.keyFeatures.length > 0 ? p.keyFeatures : [p.description],
     }));
 
+    const gradYear = profile?.graduationYear;
+    const initialEducation = [];
+    if (profile?.college || profile?.degree || profile?.branch) {
+      initialEducation.push({
+        institution: profile?.college || '',
+        degree: profile?.degree || '',
+        fieldOfStudy: profile?.branch || '',
+        startDate: gradYear ? String(gradYear - 4) : '',
+        endDate: gradYear ? String(gradYear) : '',
+        gpa: profile?.cgpa ? `${profile.cgpa} / 10 CGPA` : '',
+        highlights: [],
+      });
+    }
+    if (profile?.twelfthPercentage) {
+      initialEducation.push({
+        institution: 'Senior Secondary (Class XII)',
+        degree: 'Higher Secondary Certificate',
+        fieldOfStudy: '',
+        startDate: '',
+        endDate: gradYear ? String(gradYear - 4) : '',
+        gpa: `${profile.twelfthPercentage}%`,
+        highlights: [],
+      });
+    }
+    if (profile?.tenthPercentage) {
+      initialEducation.push({
+        institution: 'Secondary School (Class X)',
+        degree: 'Secondary School Certificate',
+        fieldOfStudy: '',
+        startDate: '',
+        endDate: gradYear ? String(gradYear - 6) : '',
+        gpa: `${profile.tenthPercentage}%`,
+        highlights: [],
+      });
+    }
+
+    const splitLines = (text?: string): string[] =>
+      (text || '')
+        .split(/\r?\n/)
+        .map((line) => line.replace(/^[•\-*]\s*/, '').trim())
+        .filter(Boolean);
+
+    const initialExperience = splitLines(profile?.internshipsText).map((line) => {
+      const parts = line.split(/\s[-–|@]\s/);
+      return {
+        company: parts[1]?.trim() || 'Organization',
+        role: parts[0]?.trim() || line,
+        location: profile?.location || '',
+        startDate: '',
+        endDate: '',
+        current: false,
+        bullets: [line],
+      };
+    });
+
+    const initialCertifications = splitLines(profile?.certificationsText).map((line) => {
+      const parts = line.split(/\s[-–|]\s/);
+      return {
+        name: parts[0]?.trim() || line,
+        issuer: parts[1]?.trim() || '',
+        issueDate: parts[2]?.trim() || '',
+        credentialUrl: '',
+      };
+    });
+
+    const initialAchievements = splitLines(profile?.achievementsText);
+
     const resume = await Resume.create({
       studentId: req.user!._id,
-      versionName: versionName || 'Primary Campus Placement Resume',
-      targetJobTitle: targetJobTitle || profile?.targetRoleTitle || 'Software Engineer',
-      template: template || 'modern',
+      versionName: versionName || 'Software Engineering Resume',
+      targetJobTitle: targetJobTitle || profile?.targetRoleTitle || '',
+      template: template || 'ats_classic',
       personalInfo: {
         fullName: profile?.fullName || '',
         email: req.user!.email,
         phone: profile?.phone || '',
         location: profile?.location || '',
+        linkedin: profile?.linkedinUrl || '',
+        github: profile?.githubUrl || '',
+        portfolio: profile?.portfolioUrl || '',
       },
-      summary: profile?.bio || `Motivated ${profile?.degree || 'computer science'} graduate with solid foundation in software engineering, modern development paradigms, and practical problem-solving.`,
-      education: [
-        {
-          institution: profile?.college || 'University',
-          degree: profile?.degree || 'Bachelor of Technology',
-          fieldOfStudy: profile?.branch || 'Computer Science and Engineering',
-          startDate: '2022',
-          endDate: profile?.graduationYear ? String(profile.graduationYear) : '2026',
-          gpa: profile?.cgpa ? `${profile.cgpa} / 10 CGPA` : '',
-          highlights: ['Relevant coursework: Data Structures, Algorithms, Database Systems, Software Engineering'],
-        },
-      ],
-      experience: [],
+      summary:
+        profile?.bio ||
+        (profile?.degree || profile?.targetRoleTitle
+          ? `${profile?.degree || 'Engineering'} candidate${profile?.branch ? ` in ${profile.branch}` : ''} targeting ${targetJobTitle || profile?.targetRoleTitle || 'software engineering'} roles with hands-on project execution and core CS fundamentals.`
+          : ''),
+      education: initialEducation,
+      experience: initialExperience,
       projects: initialProjects,
-      skills: [
-        { category: 'Technical Proficiencies', items: technicalSkills.length > 0 ? technicalSkills : ['JavaScript', 'TypeScript', 'React', 'Node.js', 'SQL'] },
-        ...(softSkills.length > 0 ? [{ category: 'Professional & Collaborative', items: softSkills }] : []),
-      ],
-      certifications: [],
-      achievements: [],
-      sectionOrder: ['summary', 'education', 'skills', 'projects', 'experience', 'certifications', 'achievements'],
+      skills: groupedSkills,
+      certifications: initialCertifications,
+      achievements: initialAchievements,
+      sectionOrder: ['summary', 'skills', 'experience', 'projects', 'education', 'certifications', 'achievements'],
       isPrimary: true,
     });
 

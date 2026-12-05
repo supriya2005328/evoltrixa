@@ -7,6 +7,7 @@ import { Button } from '../components/ui/Button.js';
 import { ProgressBar } from '../components/ui/ProgressBar.js';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner.js';
 import { SourceIndicator } from '../components/ui/SourceIndicator.js';
+import { StepGuideBanner } from '../components/ui/StepGuideBanner.js';
 import {
   Compass,
   CheckCircle2,
@@ -83,6 +84,15 @@ export const CareerDiscoveryPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <StepGuideBanner
+        stepNumber={2}
+        title="Career Discovery & Skill Gaps"
+        guidance="Pick your target role below, then inspect your Skill Gap Matrix before moving to Step 03 Roadmap."
+        prevStepLabel="Step 01: Profile"
+        prevStepHref="/profile"
+        nextStepLabel="Step 03: Roadmap & Study"
+        nextStepHref="/roadmap"
+      />
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-stone-200/60">
         <div>

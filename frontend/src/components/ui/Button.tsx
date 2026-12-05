@@ -24,7 +24,7 @@ export const Button: React.FC<ButtonProps> = ({
     primary:
       'bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow-md shadow-sm focus:ring-indigo-500 border border-indigo-600',
     gradient:
-      'bg-gradient-to-r from-indigo-600 via-indigo-600 to-violet-600 text-white hover:from-indigo-700 hover:to-violet-700 shadow-sm hover:shadow-indigo-500/20 hover:shadow-md focus:ring-indigo-500 border border-transparent',
+      'bg-gradient-to-r from-indigo-600 via-indigo-600 to-teal-600 text-white hover:from-indigo-700 hover:to-teal-700 shadow-sm hover:shadow-indigo-500/20 hover:shadow-md focus:ring-indigo-500 border border-transparent',
     secondary:
       'bg-slate-100 text-slate-800 hover:bg-slate-200 focus:ring-slate-400 border border-slate-200/60',
     outline:

@@ -4,6 +4,7 @@ import { Card } from '../components/ui/Card.js';
 import { Badge } from '../components/ui/Badge.js';
 import { Button } from '../components/ui/Button.js';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner.js';
+import { StepGuideBanner } from '../components/ui/StepGuideBanner.js';
 import {
   GraduationCap,
   Calendar,
@@ -83,6 +84,13 @@ export const GraduationTrackerPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <StepGuideBanner
+        stepNumber={7}
+        title="Graduation, Reflections & Continuity"
+        guidance="Track your final academic deliverables, capstone reviews, and daily study reflections to stay placement-ready."
+        prevStepLabel="Step 06: Job Matching"
+        prevStepHref="/jobs"
+      />
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-stone-200/60">
         <div>

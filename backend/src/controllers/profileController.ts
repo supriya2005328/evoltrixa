@@ -29,8 +29,17 @@ export class ProfileController {
   }
 
   public static async updateProfile(req: AuthRequest, res: Response): Promise<void> {
-    const updates = req.body;
+    const updates = { ...req.body };
     delete updates.userId; // Prevent hijacking
+
+    if (
+      updates.avatarUrl &&
+      typeof updates.avatarUrl === 'string' &&
+      !updates.avatarUrl.startsWith('data:image/')
+    ) {
+      res.status(400).json({ success: false, message: 'Profile photo must be a valid image upload.' });
+      return;
+    }
 
     const profile = await StudentProfile.findOneAndUpdate(
       { userId: req.user!._id },
@@ -61,7 +70,35 @@ export class ProfileController {
   }
 
   public static async completeOnboarding(req: AuthRequest, res: Response): Promise<void> {
-    const { targetRoleId, careerInterests, availableStudyHours, initialSkills, careerDeadline } = req.body;
+    const {
+      fullName,
+      avatarUrl,
+      headline,
+      phone,
+      location,
+      college,
+      degree,
+      branch,
+      graduationYear,
+      cgpa,
+      tenthPercentage,
+      twelfthPercentage,
+      activeBacklogs,
+      linkedinUrl,
+      githubUrl,
+      portfolioUrl,
+      preferredWorkLocation,
+      preferredEmploymentType,
+      bio,
+      internshipsText,
+      certificationsText,
+      achievementsText,
+      targetRoleId,
+      careerInterests,
+      availableStudyHours,
+      initialSkills,
+      careerDeadline,
+    } = req.body;
 
     const profile = await StudentProfile.findOne({ userId: req.user!._id });
     if (!profile) {
@@ -69,8 +106,32 @@ export class ProfileController {
       return;
     }
 
+    if (fullName) profile.fullName = fullName;
+    if (typeof avatarUrl === 'string' && (!avatarUrl || avatarUrl.startsWith('data:image/'))) {
+      profile.avatarUrl = avatarUrl;
+    }
+    if (headline !== undefined) profile.headline = headline;
+    if (phone !== undefined) profile.phone = phone;
+    if (location !== undefined) profile.location = location;
+    if (college) profile.college = college;
+    if (degree) profile.degree = degree;
+    if (branch) profile.branch = branch;
+    if (graduationYear) profile.graduationYear = Number(graduationYear);
+    if (cgpa !== undefined && cgpa !== '') profile.cgpa = Number(cgpa);
+    if (tenthPercentage !== undefined && tenthPercentage !== '') profile.tenthPercentage = Number(tenthPercentage);
+    if (twelfthPercentage !== undefined && twelfthPercentage !== '') profile.twelfthPercentage = Number(twelfthPercentage);
+    if (activeBacklogs !== undefined && activeBacklogs !== '') profile.activeBacklogs = Number(activeBacklogs);
+    if (linkedinUrl !== undefined) profile.linkedinUrl = linkedinUrl;
+    if (githubUrl !== undefined) profile.githubUrl = githubUrl;
+    if (portfolioUrl !== undefined) profile.portfolioUrl = portfolioUrl;
+    if (Array.isArray(preferredWorkLocation)) profile.preferredWorkLocation = preferredWorkLocation;
+    if (preferredEmploymentType !== undefined) profile.preferredEmploymentType = preferredEmploymentType;
+    if (bio !== undefined) profile.bio = bio;
+    if (internshipsText !== undefined) profile.internshipsText = internshipsText;
+    if (certificationsText !== undefined) profile.certificationsText = certificationsText;
+    if (achievementsText !== undefined) profile.achievementsText = achievementsText;
     if (careerInterests) profile.careerInterests = careerInterests;
-    if (availableStudyHours) profile.availableStudyHours = availableStudyHours;
+    if (availableStudyHours) profile.availableStudyHours = Number(availableStudyHours);
     if (careerDeadline) profile.careerDeadline = new Date(careerDeadline);
 
     if (targetRoleId) {

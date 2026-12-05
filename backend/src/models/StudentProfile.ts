@@ -4,6 +4,7 @@ export interface IStudentProfile extends Document {
   _id: Types.ObjectId;
   userId: Types.ObjectId;
   fullName: string;
+  avatarUrl?: string;
   headline?: string;
   phone?: string;
   location?: string;
@@ -12,13 +13,23 @@ export interface IStudentProfile extends Document {
   branch: string;
   graduationYear: number;
   cgpa?: number;
+  tenthPercentage?: number;
+  twelfthPercentage?: number;
+  activeBacklogs?: number;
+  linkedinUrl?: string;
+  githubUrl?: string;
+  portfolioUrl?: string;
   targetRoleId?: Types.ObjectId;
   targetRoleTitle?: string;
   careerInterests: string[];
   preferredWorkLocation: string[];
+  preferredEmploymentType?: string;
   availableStudyHours: number; // hours per day
   careerDeadline?: Date;
   bio?: string;
+  internshipsText?: string;
+  certificationsText?: string;
+  achievementsText?: string;
   onboardingCompleted: boolean;
   createdAt: Date;
   updatedAt: Date;
@@ -38,6 +49,10 @@ const StudentProfileSchema = new Schema<IStudentProfile>(
       required: true,
       trim: true,
     },
+    avatarUrl: {
+      type: String,
+      default: '',
+    },
     headline: {
       type: String,
       trim: true,
@@ -55,28 +70,57 @@ const StudentProfileSchema = new Schema<IStudentProfile>(
     },
     college: {
       type: String,
-      required: true,
+      default: '',
       trim: true,
     },
     degree: {
       type: String,
-      required: true,
+      default: '',
       trim: true,
     },
     branch: {
       type: String,
-      required: true,
+      default: '',
       trim: true,
     },
     graduationYear: {
       type: Number,
-      required: true,
       index: true,
     },
     cgpa: {
       type: Number,
       min: 0,
       max: 10,
+    },
+    tenthPercentage: {
+      type: Number,
+      min: 0,
+      max: 100,
+    },
+    twelfthPercentage: {
+      type: Number,
+      min: 0,
+      max: 100,
+    },
+    activeBacklogs: {
+      type: Number,
+      min: 0,
+      default: 0,
+    },
+    linkedinUrl: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    githubUrl: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    portfolioUrl: {
+      type: String,
+      trim: true,
+      default: '',
     },
     targetRoleId: {
       type: Schema.Types.ObjectId,
@@ -95,6 +139,10 @@ const StudentProfileSchema = new Schema<IStudentProfile>(
       type: [String],
       default: [],
     },
+    preferredEmploymentType: {
+      type: String,
+      default: 'Full-Time & Internships',
+    },
     availableStudyHours: {
       type: Number,
       default: 2,
@@ -106,6 +154,18 @@ const StudentProfileSchema = new Schema<IStudentProfile>(
       default: null,
     },
     bio: {
+      type: String,
+      default: '',
+    },
+    internshipsText: {
+      type: String,
+      default: '',
+    },
+    certificationsText: {
+      type: String,
+      default: '',
+    },
+    achievementsText: {
       type: String,
       default: '',
     },

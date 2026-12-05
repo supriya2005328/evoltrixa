@@ -6,6 +6,7 @@ import { Button } from '../components/ui/Button.js';
 import { ProgressBar } from '../components/ui/ProgressBar.js';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner.js';
 import { SourceIndicator } from '../components/ui/SourceIndicator.js';
+import { StepGuideBanner } from '../components/ui/StepGuideBanner.js';
 import {
   Code2,
   Github,
@@ -72,6 +73,15 @@ export const ProjectEvaluatorPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <StepGuideBanner
+        stepNumber={4}
+        title="GitHub & Project Evaluator"
+        guidance="Submit your public GitHub repository URL or project details to grade code architecture and tests before Step 05."
+        prevStepLabel="Step 03: Roadmap"
+        prevStepHref="/roadmap"
+        nextStepLabel="Step 05: Resume & JD Scan"
+        nextStepHref="/resume-builder"
+      />
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-stone-200/60">
         <div>

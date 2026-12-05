@@ -4,6 +4,7 @@ import { Card } from '../components/ui/Card.js';
 import { Badge } from '../components/ui/Badge.js';
 import { Button } from '../components/ui/Button.js';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner.js';
+import { StepGuideBanner } from '../components/ui/StepGuideBanner.js';
 import {
   Briefcase,
   Search,
@@ -65,6 +66,15 @@ export const JobDiscoveryPage: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      <StepGuideBanner
+        stepNumber={6}
+        title="AI Job Matching"
+        guidance="Browse openings matched to your verified skills and target role, then track your final degree milestones in Step 07."
+        prevStepLabel="Step 05: Resume"
+        prevStepHref="/resume-builder"
+        nextStepLabel="Step 07: Graduation & Reflections"
+        nextStepHref="/graduation"
+      />
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-stone-200/60">
         <div>
